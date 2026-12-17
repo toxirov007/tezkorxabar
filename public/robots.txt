@@ -1,0 +1,9 @@
+# Ommaviy sahifalar indekslanadi, yopiq bo'limlar indekslanmaydi.
+# Eslatma: robots.txt himoya vositasi emas — huquqlar serverda tekshiriladi.
+User-agent: *
+Disallow: /admin
+Disallow: /kirish
+Disallow: /profil
+Disallow: /royxatdan-otish
+Disallow: /api/
+Sitemap: /sitemap.xml

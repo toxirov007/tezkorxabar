@@ -1,0 +1,554 @@
+[
+ {
+  "no": "1.1",
+  "area": "CRUD — yangilik",
+  "steps": "Muxbir “Yangi yangilik” formasini to‘ldirib saqlaydi",
+  "expected": "Yozuv “Qoralama” holatida yaratiladi, muallif — muxbirning o‘z profili",
+  "actual": "Yangilik #24 yaratildi; bazada: holat/muallif/egasi = draft / 1 / 4",
+  "ok": true
+ },
+ {
+  "no": "1.2",
+  "area": "CRUD — yangilik",
+  "steps": "Yaratilgan yangilikning batafsil sahifasini ochish",
+  "expected": "Sarlavha, holat va tarix ko‘rinadi",
+  "actual": "HTTP 200; sarlavha sahifada: True",
+  "ok": true
+ },
+ {
+  "no": "1.3",
+  "area": "CRUD — yangilik",
+  "steps": "Sarlavha va ruknni o‘zgartirib saqlash",
+  "expected": "Bazada yangi qiymatlar saqlanadi",
+  "actual": "Bazada: Andijonda yoshlar uchun zamonaviy IT markazi ochildi | rubric_id=4",
+  "ok": true
+ },
+ {
+  "no": "1.4",
+  "area": "CRUD — yangilik",
+  "steps": "Qoralama yangilikni “O‘chirish” tugmasi orqali o‘chirish (tasdiqlash so‘raladi)",
+  "expected": "Yozuv bazadan o‘chadi",
+  "actual": "ok: «O‘chirish uchun sinov yangiligi sarlavhasi» o‘chirildi.; bazada qolgan: 0",
+  "ok": true
+ },
+ {
+  "no": "1.5",
+  "area": "CRUD — yangilik",
+  "steps": "Nashr qilingan yangilikni (#1) o‘chirishga urinish",
+  "expected": "Rad etiladi: nashr qilingan yangilik arxivlanadi",
+  "actual": "HTTP 403; yozuv bazada saqlandi: True",
+  "ok": true
+ },
+ {
+  "no": "2.1",
+  "area": "CRUD — rukn",
+  "steps": "Muharrir “Madaniyat” ruknini manzilsiz (slug) yaratadi",
+  "expected": "Rukn yaratiladi, manzil nomdan avtomatik yasaladi",
+  "actual": "ok: «Madaniyat» rukni qo‘shildi.; slug = madaniyat",
+  "ok": true
+ },
+ {
+  "no": "2.2",
+  "area": "CRUD — rukn",
+  "steps": "Rukn nomini tahrirlash",
+  "expected": "Yangi nom saqlanadi",
+  "actual": "Bazada: Madaniyat va sanʼat",
+  "ok": true
+ },
+ {
+  "no": "2.3",
+  "area": "CRUD — rukn",
+  "steps": "Mavjud “Sport” nomi bilan ikkinchi rukn yaratish",
+  "expected": "Takroriy qiymat rad etiladi",
+  "actual": "Bunday nom yoki manzilli rukn allaqachon mavjud.",
+  "ok": true
+ },
+ {
+  "no": "2.4",
+  "area": "CRUD — rukn",
+  "steps": "Yangiligi bor “Sport” ruknini o‘chirishga urinish",
+  "expected": "Rad etiladi (tashqi kalit RESTRICT), rukn saqlanadi",
+  "actual": "xato: «Sport» ruknida 4 ta yangilik bor. Uni o‘chirib bo‘lmaydi — o‘rniga nofaol qiling.",
+  "ok": true
+ },
+ {
+  "no": "2.5",
+  "area": "CRUD — rukn",
+  "steps": "Bo‘sh “Madaniyat” ruknini o‘chirish",
+  "expected": "Rukn o‘chadi",
+  "actual": "ok: «Madaniyat va sanʼat» rukni o‘chirildi.",
+  "ok": true
+ },
+ {
+  "no": "3.1",
+  "area": "Validatsiya",
+  "steps": "Sarlavhani bo‘sh, mazmunni qisqa, mavjud bo‘lmagan rukn (999) bilan yuborish (JS o‘chirilgan holat — to‘g‘ridan-to‘g‘ri POST)",
+  "expected": "Xatolar ko‘rsatiladi, yozuv saqlanmaydi",
+  "actual": "4 ta xato: «Sarlavha» maydoni to‘ldirilishi shart.; «Qisqa mazmun» kamida 20 ta belgidan iborat bo‘lishi kerak.; Tanlangan «Rukn» mavjud emas.; «Matn» kamida 100 ta belgidan iborat bo‘lishi kerak.",
+  "ok": true
+ },
+ {
+  "no": "3.2",
+  "area": "Validatsiya",
+  "steps": "Aloqa shaklida noto‘g‘ri email va qisqa xabar",
+  "expected": "Xato ko‘rsatiladi, xabar saqlanmaydi",
+  "actual": "«Ism» kamida 2 ta belgidan iborat bo‘lishi kerak.; «Elektron pochta» to‘g‘ri elektron pochta manzili emas.; «Xabar» kamida 10 ta belgidan iborat bo‘lishi kerak.",
+  "ok": true
+ },
+ {
+  "no": "3.3",
+  "area": "Validatsiya",
+  "steps": "Rukn: noto‘g‘ri slug va 0–999 oralig‘idan tashqari tartib raqami (5000)",
+  "expected": "Xato, yozuv saqlanmaydi",
+  "actual": "«Manzil (slug)» shakli noto‘g‘ri.; «Tartib raqami» 0 dan 999 gacha bo‘lgan son bo‘lishi kerak.",
+  "ok": true
+ },
+ {
+  "no": "4.1",
+  "area": "Qidiruv",
+  "steps": "“metro” so‘zi bo‘yicha qidirish",
+  "expected": "Faqat sarlavha/mazmunida “metro” bor yozuvlar",
+  "actual": "1 ta natija: “Toshkentda yangi metro bekati…”",
+  "ok": true
+ },
+ {
+  "no": "4.2",
+  "area": "Filtr va saralash",
+  "steps": "Rukn = Sport, Muallif = Bekzod Nurmatov, saralash = “Ko‘p o‘qilgan”",
+  "expected": "Ikki filtrga mos yozuvlar ko‘rishlar soni bo‘yicha kamayish tartibida",
+  "actual": "3 ta natija; bazadagi ko‘rishlar tartibi: 889,419,377",
+  "ok": true
+ },
+ {
+  "no": "4.3",
+  "area": "Sahifalash",
+  "steps": "1- va 2-sahifalarni ochish (sahifada 9 ta)",
+  "expected": "Jami 17 ta nashr: 9 + 8",
+  "actual": "1-sahifa: 9, 2-sahifa: 8",
+  "ok": true
+ },
+ {
+  "no": "4.4",
+  "area": "Qidiruv",
+  "steps": "Mavjud bo‘lmagan so‘z bilan qidirish",
+  "expected": "Tushunarli “Hech narsa topilmadi” xabari",
+  "actual": "Sahifada: “Hech narsa topilmadi…”",
+  "ok": true
+ },
+ {
+  "no": "4.5",
+  "area": "Saralash xavfsizligi",
+  "steps": "sort parametriga SQL ifoda yuborish",
+  "expected": "Ruxsat etilgan ro‘yxatda yo‘q — standart saralash qo‘llanadi",
+  "actual": "HTTP 200; news jadvali joyida: 24 ta yozuv",
+  "ok": true
+ },
+ {
+  "no": "4.6",
+  "area": "Mavjud bo‘lmagan yozuv",
+  "steps": "/yangilik/9999 manzilini ochish",
+  "expected": "404 va tushunarli xabar",
+  "actual": "HTTP 404: “Yangilik topilmadi…”",
+  "ok": true
+ },
+ {
+  "no": "5.1",
+  "area": "Kirish",
+  "steps": "To‘g‘ri email, noto‘g‘ri parol",
+  "expected": "Kirish rad etiladi, umumiy xabar (email yoki parol qaysi xato ekani aytilmaydi)",
+  "actual": "Email yoki parol noto‘g‘ri.",
+  "ok": true
+ },
+ {
+  "no": "5.2",
+  "area": "Kirish",
+  "steps": "Mavjud bo‘lmagan email",
+  "expected": "Xuddi shu umumiy xabar",
+  "actual": "Email yoki parol noto‘g‘ri.",
+  "ok": true
+ },
+ {
+  "no": "5.3",
+  "area": "Chiqish",
+  "steps": "Chiqishdan so‘ng eski sessiya identifikatori bilan /admin ga kirish",
+  "expected": "Kirish sahifasiga yo‘naltiriladi",
+  "actual": "HTTP 303 → /kirish",
+  "ok": true
+ },
+ {
+  "no": "5.4",
+  "area": "Sessiya",
+  "steps": "Kirishdan oldingi va keyingi sessiya identifikatorini solishtirish",
+  "expected": "Kirishda identifikator yangilanadi",
+  "actual": "oldin …jq2j0n, keyin …946sm4",
+  "ok": true
+ },
+ {
+  "no": "5.5",
+  "area": "Sessiya cookie",
+  "steps": "Set-Cookie sarlavhasini tekshirish",
+  "expected": "HttpOnly va SameSite belgilari bor",
+  "actual": "path=/; HttpOnly; SameSite=Lax",
+  "ok": true
+ },
+ {
+  "no": "5.6",
+  "area": "Kirishni cheklash",
+  "steps": "5 marta noto‘g‘ri paroldan so‘ng to‘g‘ri parol bilan kirish",
+  "expected": "15 daqiqaga bloklanadi",
+  "actual": "xato: Juda ko‘p muvaffaqiyatsiz urinish. 15 daqiqadan keyin qayta urinib ko‘ring.",
+  "ok": true
+ },
+ {
+  "no": "6.1",
+  "area": "Rollar",
+  "steps": "Muxbir /admin/foydalanuvchilar sahifasini manzil orqali ochadi",
+  "expected": "403 — ruxsat yo‘q",
+  "actual": "HTTP 403",
+  "ok": true
+ },
+ {
+  "no": "6.2",
+  "area": "Rollar",
+  "steps": "Muxbir o‘ziga administrator rolini berish uchun POST so‘rov yuboradi",
+  "expected": "Serverda rad etiladi, rol o‘zgarmaydi",
+  "actual": "HTTP 403; bazadagi role_id = 3",
+  "ok": true
+ },
+ {
+  "no": "6.3",
+  "area": "Rollar",
+  "steps": "Profil formasiga role_id=1 qo‘shib yuborish",
+  "expected": "Rol maydoni e’tiborga olinmaydi",
+  "actual": "role_id = 3",
+  "ok": true
+ },
+ {
+  "no": "6.4",
+  "area": "Rollar",
+  "steps": "Muharrir hisoblarni boshqarish sahifasini ochadi",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "ok": true
+ },
+ {
+  "no": "6.5",
+  "area": "Rollar",
+  "steps": "Muxbir rukn yaratish so‘rovini yuboradi",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "ok": true
+ },
+ {
+  "no": "6.6",
+  "area": "Rollar",
+  "steps": "Ro‘yxatdan o‘tish formasiga role_id=1 qo‘shib yuborish",
+  "expected": "Hisob faqat “Muxbir” rolida yaratiladi",
+  "actual": "Bazada rol: reporter",
+  "ok": true
+ },
+ {
+  "no": "7.1",
+  "area": "Egalik",
+  "steps": "Muxbir-2 boshqa muxbirning qoralamasini (#22) ID orqali ochadi",
+  "expected": "403, maʼlumot ko‘rsatilmaydi",
+  "actual": "HTTP 403",
+  "ok": true
+ },
+ {
+  "no": "7.2",
+  "area": "Egalik",
+  "steps": "Muxbir-2 #22 ni tahrirlash so‘rovini yuboradi",
+  "expected": "403, yozuv o‘zgarmaydi",
+  "actual": "HTTP 403; sarlavha o‘zgarmadi: True",
+  "ok": true
+ },
+ {
+  "no": "7.3",
+  "area": "Egalik",
+  "steps": "Muxbir-2 o‘z ro‘yxatini ochadi",
+  "expected": "Faqat o‘zi yaratgan yozuvlar",
+  "actual": "Ro‘yxatda 4 ta qator; bazada muxbir-2 ga tegishli: 4",
+  "ok": true
+ },
+ {
+  "no": "7.4",
+  "area": "Egalik — fayl",
+  "steps": "Qaytarilgan (#21) yangilik rasmini mehmon, begona muxbir va egasi ochadi",
+  "expected": "Mehmon va begona — 403, egasi — 200",
+  "actual": "mehmon 403, muxbir-1 403, egasi 200",
+  "ok": true
+ },
+ {
+  "no": "8.1",
+  "area": "CSRF",
+  "steps": "O‘chirish so‘rovini CSRF tokensiz yuborish",
+  "expected": "403 «So‘rov tasdiqlanmadi», amal bajarilmaydi",
+  "actual": "HTTP 403; CSRF xabari: True; yozuv saqlandi: True",
+  "ok": true
+ },
+ {
+  "no": "8.2",
+  "area": "CSRF",
+  "steps": "Soxta token bilan so‘rov",
+  "expected": "403, amal bajarilmaydi",
+  "actual": "HTTP 403; CSRF xabari: True",
+  "ok": true
+ },
+ {
+  "no": "8.3",
+  "area": "SQL inyeksiya",
+  "steps": "Qidiruvga  ' OR 1=1 --  qiymatini yuborish",
+  "expected": "Qiymat oddiy matn sifatida izlanadi, barcha yozuvlar chiqmaydi",
+  "actual": "HTTP 200, 0 ta natija",
+  "ok": true
+ },
+ {
+  "no": "8.4",
+  "area": "XSS",
+  "steps": "Aloqa xabariga <script> matnini yozish, so‘ng administrator xabarni ochadi",
+  "expected": "Skript bajarilmaydi, matn sifatida ko‘rinadi",
+  "actual": "Sahifada: &lt;script&gt;alert(…)&lt;/script&gt; ; xom <script>alert yo‘q",
+  "ok": true
+ },
+ {
+  "no": "8.5",
+  "area": "Sarlavhalar",
+  "steps": "HTTP javob sarlavhalarini tekshirish",
+  "expected": "CSP, X-Frame-Options, nosniff mavjud",
+  "actual": "CSP: default-src 'self'; img-src 'self' data:…; XFO: SAMEORIGIN; XCTO: nosniff",
+  "ok": true
+ },
+ {
+  "no": "8.6",
+  "area": "GET orqali o‘zgartirish",
+  "steps": "O‘chirish manzilini GET bilan ochish",
+  "expected": "405, o‘chirish bajarilmaydi",
+  "actual": "HTTP 405",
+  "ok": true
+ },
+ {
+  "no": "8.7",
+  "area": "Yopiq fayllar",
+  "steps": "config.php va log faylini brauzerdan ochishga urinish",
+  "expected": "Ochilmaydi (public/ tashqarisida yoki .htaccess yopgan): 403/404",
+  "actual": "404, 404",
+  "ok": true
+ },
+ {
+  "no": "9.1",
+  "area": "Fayllar",
+  "steps": "JPG rasm, PDF hujjat va MP4 video yuklash",
+  "expected": "Uchala fayl saqlanadi",
+  "actual": "ok: Rasm yuklandi: namuna-rasm.jpg | ok: PDF hujjat yuklandi: namuna-hujjat.pdf | ok: Video yuklandi: namuna-video.mp4 (bazada: image,pdf,video)",
+  "ok": true
+ },
+ {
+  "no": "9.2",
+  "area": "Fayllar",
+  "steps": "5 MB hajmli JPG yuklash (chegara 2 MB)",
+  "expected": "Rad etiladi",
+  "actual": "xato: Rasm hajmi 2 MB dan oshmasligi kerak.",
+  "ok": true
+ },
+ {
+  "no": "9.3",
+  "area": "Fayllar",
+  "steps": "Ichida PHP kod bo‘lgan .jpg fayl",
+  "expected": "MIME turi mos emas — rad etiladi",
+  "actual": "xato: Fayl mazmuni kengaytmasiga mos kelmadi (aniqlangan tur: text/x-php).",
+  "ok": true
+ },
+ {
+  "no": "9.4",
+  "area": "Fayllar",
+  "steps": "Bajariluvchi .exe fayl",
+  "expected": "Rad etiladi",
+  "actual": "xato: Ruxsat etilmagan fayl turi. Faqat JPG, PNG, WEBP, PDF va MP4 qabul qilinadi.",
+  "ok": true
+ },
+ {
+  "no": "9.5",
+  "area": "Fayl holati",
+  "steps": "Rasmni PNG fayl bilan almashtirish",
+  "expected": "Bazada yangi nom, eski fayl diskdan o‘chadi",
+  "actual": "ok: Fayl almashtirildi.; eski fayl diskda: False; yangi: 61851011c3dd557332dedc0f2e604ea7.png image/png",
+  "ok": true
+ },
+ {
+  "no": "9.6",
+  "area": "Fayl holati",
+  "steps": "PDF faylni olib tashlash",
+  "expected": "Bazadagi qayd va diskdagi fayl birga o‘chadi",
+  "actual": "bazada: 0, diskda: False",
+  "ok": true
+ },
+ {
+  "no": "9.7",
+  "area": "Fayllar",
+  "steps": "Fayllar bo‘limida tavsif bo‘yicha qidirish (“marosim”)",
+  "expected": "Video fayl topiladi",
+  "actual": "Topildi: “Ochilish marosimidan lavha”",
+  "ok": true
+ },
+ {
+  "no": "9.8",
+  "area": "Fayllar",
+  "steps": "Videoni qisman (Range) so‘rash",
+  "expected": "206 Partial Content",
+  "actual": "HTTP 206, 100 bayt, bytes 0-99/79895",
+  "ok": true
+ },
+ {
+  "no": "10.1",
+  "area": "Pochta",
+  "steps": "Aloqa shaklidan xabar yuborish (lokal SMTP sinov qutisi)",
+  "expected": "Xabar bazada saqlanadi va test qutisiga yetadi",
+  "actual": "ok: Rahmat! Xabaringiz qabul qilindi. Tahririyat tez orada javob beradi.; bazada: #4 sent; test qutisida yangi xat: 1 ta (“Otabek Sinov” matni bor: True)",
+  "ok": true
+ },
+ {
+  "no": "10.2",
+  "area": "Pochta",
+  "steps": "SMTP server o‘chirilgan holatda xabar yuborish",
+  "expected": "Foydalanuvchi xabari yo‘qolmaydi, holat “failed” bo‘ladi",
+  "actual": "Bazada: #5 failed | SMTP serverga ulanib bo‘lmadi (127.0.0.1:1025): Connection refused",
+  "ok": true
+ },
+ {
+  "no": "10.3",
+  "area": "Pochta",
+  "steps": "10 daqiqada 4-xabarni yuborish",
+  "expected": "Yuborish tezligi cheklanadi",
+  "actual": "xato: Siz juda ko‘p xabar yubordingiz. Iltimos, 10 daqiqadan keyin qayta urinib ko‘ring.",
+  "ok": true
+ },
+ {
+  "no": "11.1",
+  "area": "Eksport",
+  "steps": "Holat = Nashr, Rukn = O‘zbekiston filtri bilan CSV eksport",
+  "expected": "CSV qatorlari ekrandagi natija soniga teng, UTF-8 BOM bor",
+  "actual": "CSV: 3 ta yozuv, ekranda: 3; BOM: True; sarlavha: ID; Sarlavha; Rukn; Muallif…",
+  "ok": true
+ },
+ {
+  "no": "11.2",
+  "area": "Eksport",
+  "steps": "Sarlavhasi “=HYPERLINK(…)” bilan boshlangan yozuvni eksport qilish",
+  "expected": "Katakcha oldiga ʼ qo‘yiladi — formula bajarilmaydi",
+  "actual": "Katakcha: '=HYPERLINK(\"http://evil.examp…",
+  "ok": true
+ },
+ {
+  "no": "11.3",
+  "area": "Eksport",
+  "steps": "Muxbir eksport qiladi",
+  "expected": "Faqat o‘z yozuvlari",
+  "actual": "6 ta yozuv (bazada muxbirga tegishli: 6)",
+  "ok": true
+ },
+ {
+  "no": "12.1",
+  "area": "Asosiy jarayon",
+  "steps": "Matni qisqa va rasmsiz qoralamani (#22) tahrirga yuborish",
+  "expected": "Boshlanish sharti bajarilmagan — rad etiladi",
+  "actual": "xato: Yuborib bo‘lmaydi: Yangilik matni kamida 300 ta belgidan iborat bo‘lishi kerak. Yangilikka kamida bitta rasm biriktirilishi kerak.",
+  "ok": true
+ },
+ {
+  "no": "12.2",
+  "area": "Asosiy jarayon",
+  "steps": "Muxbir qoralamani to‘g‘ridan-to‘g‘ri “Nashr qilish” so‘rovini yuboradi",
+  "expected": "Rol va holat bo‘yicha rad etiladi",
+  "actual": "xato: Bu amal sizning rolingiz uchun ruxsat etilmagan.",
+  "ok": true
+ },
+ {
+  "no": "12.3",
+  "area": "Asosiy jarayon",
+  "steps": "To‘liq yangilikni (#24) tahrirga yuborish",
+  "expected": "Holat → “Tahrir navbatida”, tarixga yoziladi",
+  "actual": "ok: Holat o‘zgartirildi: «Tahrir navbatida».; tarix: 1 ta",
+  "ok": true
+ },
+ {
+  "no": "12.4",
+  "area": "Asosiy jarayon",
+  "steps": "Muharrir izohsiz (2 belgi) qaytaradi",
+  "expected": "Izoh majburiy — rad etiladi",
+  "actual": "xato: Qaytarish sababini izohda yozing (kamida 5 ta belgi).",
+  "ok": true
+ },
+ {
+  "no": "12.5",
+  "area": "Asosiy jarayon (to‘rt ko‘z)",
+  "steps": "Muharrir Dilnoza o‘zi yozgan #18 ni tasdiqlaydi",
+  "expected": "Rad etiladi: boshqa muharrir ko‘rishi kerak",
+  "actual": "xato: Muharrir o‘zi yozgan yangilikni tasdiqlay olmaydi — boshqa muharrir ko‘rib chiqishi kerak.",
+  "ok": true
+ },
+ {
+  "no": "12.6",
+  "area": "Takroriy so‘rov",
+  "steps": "Muharrir va administrator bir vaqtda (parallel) “Tasdiqlash” yuboradi",
+  "expected": "Faqat bittasi bajariladi, ikkinchisi rad etiladi",
+  "actual": "Tarixdagi “approve” yozuvlari: 1; javoblar: ok: Holat o‘zgartirildi: «Tasdiqlangan». | xato: Yangilik holati allaqachon «Tasdiqlangan» ga o‘zgargan (takroriy",
+  "ok": true
+ },
+ {
+  "no": "12.7",
+  "area": "Takroriy so‘rov",
+  "steps": "Eskirgan sahifadan (kutilgan holat “review”) qayta tasdiqlash",
+  "expected": "Rad etiladi",
+  "actual": "xato: Yangilik holati allaqachon «Tasdiqlangan» ga o‘zgargan (takroriy yoki eskirgan so‘rov). Sahifa yangilandi.",
+  "ok": true
+ },
+ {
+  "no": "12.8",
+  "area": "Asosiy jarayon",
+  "steps": "Muharrir tasdiqlangan yangilikni nashr qiladi",
+  "expected": "Holat “Nashr qilingan”, nashr sanasi qo‘yiladi, saytda ko‘rinadi",
+  "actual": "ok: Holat o‘zgartirildi: «Nashr qilingan».; published_at = 2026-12-17 10:24:48; ommaviy sahifa HTTP 200",
+  "ok": true
+ },
+ {
+  "no": "12.9",
+  "area": "Asosiy jarayon",
+  "steps": "Muharrir-2 #19 ni izoh bilan tuzatishga qaytaradi",
+  "expected": "Holat “Qaytarilgan”, izoh tarixda",
+  "actual": "ok: Holat o‘zgartirildi: «Qaytarilgan».",
+  "ok": true
+ },
+ {
+  "no": "12.10",
+  "area": "Asosiy jarayon",
+  "steps": "Muharrir-2 (Sardor) #18 ni tasdiqlaydi",
+  "expected": "Tasdiqlanadi",
+  "actual": "ok: Holat o‘zgartirildi: «Tasdiqlangan».",
+  "ok": true
+ },
+ {
+  "no": "13.1",
+  "area": "Yo‘naltiruvchi",
+  "steps": "Nomaʼlum manzilni ochish",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "ok": true
+ },
+ {
+  "no": "13.2",
+  "area": "JavaScript qidiruvi",
+  "steps": "/api/qidiruv?q=sport (JSON javob)",
+  "expected": "Faqat nashr qilingan sarlavhalar JSON ko‘rinishida",
+  "actual": "1 ta taklif; Content-Type: application/json; charset=UTF-8",
+  "ok": true
+ },
+ {
+  "no": "13.3",
+  "area": "Mehmon",
+  "steps": "Tizimga kirmagan holda boshqaruv sahifasini ochish",
+  "expected": "Kirish sahifasiga yo‘naltiriladi",
+  "actual": "/kirish",
+  "ok": true
+ }
+]

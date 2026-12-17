@@ -1,0 +1,9 @@
+config/config.php
+storage/logs/*.log
+storage/uploads/*
+!storage/uploads/.gitkeep
+!storage/uploads/*.webp
+backups/
+database/create_user_local.sql
+ornatish.bat
+github_yuklash.bat

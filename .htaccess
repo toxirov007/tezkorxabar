@@ -1,0 +1,12 @@
+# Loyiha papkasi to'g'ridan-to'g'ri ochilsa (masalan, XAMPP: http://localhost/tezkorxabar/)
+# so'rovlar public/ papkasiga yo'naltiriladi. config/, app/, storage/, database/ yopiq qoladi.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|storage|database|docs|tools|samples|backups)(/|$) - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "\.(sql|log|md|sh|bat|bak|example\.php)$">
+    Require all denied
+</FilesMatch>

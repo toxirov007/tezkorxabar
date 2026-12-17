@@ -1,0 +1,25 @@
+# Apache: mavjud bo'lmagan barcha manzillar index.php ga yo'naltiriladi
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Yashirin fayllar (.htaccess, .user.ini) tashqaridan ochilmaydi
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# XAMPP (Apache mod_php) uchun yuklash chegaralari — .user.ini faqat FPM/CGI da ishlaydi
+<IfModule mod_php.c>
+    php_value upload_max_filesize 21M
+    php_value post_max_size 24M
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 21M
+    php_value post_max_size 24M
+</IfModule>
