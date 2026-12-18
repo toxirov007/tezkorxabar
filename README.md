@@ -77,17 +77,7 @@ Brauzerda: **http://localhost:8000/**
 
 Sessiya cookie’si HTTPS bo‘lganda avtomatik `Secure` bo‘ladi; HTTP da (lokal tarmoq) ham kirish ishlaydi.
 
-## 5. Sinov hisoblari (seed.sql)
 
-| Rol | Elektron pochta | Parol |
-|---|---|---|
-| Administrator | admin | `admin` |
-| Muharrir | muharrir@tezkorxabar.uz | `Muharrir2026` |
-| Muharrir (2) | muharrir2@tezkorxabar.uz | `Muharrir2026` |
-| Muxbir | muxbir@tezkorxabar.uz | `Muxbir2026` |
-| Muxbir (2) | muxbir2@tezkorxabar.uz | `Muxbir2026` |
-
-Parollar bazada faqat `password_hash()` (bcrypt) ko‘rinishida saqlanadi. Himoyadan keyin parollarni almashtiring.
 
 ## 6. Pochta (aloqa formasi)
 
